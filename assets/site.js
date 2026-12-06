@@ -3,7 +3,6 @@
      Der Zeiger schiebt die Punkte sanft beiseite.
    2 Auftakt: ein Mauszeiger fliegt herein und klickt auf den Namen. Aus dem Klickpunkt schießen die Punkte
      in ihr Raster, danach blendet die Seite gestaffelt ein.
-   3 Adresse kopieren.
    Ohne JS, ohne Canvas, bei „Bewegung reduzieren“ oder Hash in der Adresse steht die Seite sofort vollständig. */
 (function () {
   'use strict';
@@ -273,13 +272,4 @@
   }, { passive: true });
   document.addEventListener('pointerleave', raster.leave);
   window.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') raster.leave(); });
-
-  /* ------------------------------------------------------------------ 3 Kontakt */
-  var copy = document.getElementById('mail-copy');
-  if (copy) copy.addEventListener('click', function () {
-    var txt = document.getElementById('mail').textContent.trim();
-    var ok = function () { copy.textContent = 'Kopiert'; setTimeout(function () { copy.textContent = 'Adresse kopieren'; }, 2000); };
-    var pick = function () { var r = document.createRange(); r.selectNodeContents(document.getElementById('mail')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = 'Markiert, jetzt kopieren'; };
-    try { navigator.clipboard.writeText(txt).then(ok, pick); } catch (e) { pick(); }
-  });
 })();
