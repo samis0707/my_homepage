@@ -222,7 +222,6 @@
     ring.style.left = pt.x + 'px'; ring.style.top = pt.y + 'px';
     ring.classList.remove('is-an'); void ring.offsetWidth; ring.classList.add('is-an');
     raster.burst(pt.x, pt.y);
-    leuchten.kurz();
   }
 
   function zeigerAuftakt() {
@@ -274,42 +273,6 @@
   }, { passive: true });
   document.addEventListener('pointerleave', raster.leave);
   window.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') raster.leave(); });
-
-
-
-
-  /* ------------------------------------------------------------------ 4 Rand-Leuchten (mobil)
-     Der Bildschirmrand glimmt in Blau: einmal kurz, wenn der Name entsteht,
-     und solange man irgendwo lange auf den Bildschirm drückt. Nicht bei „Bewegung reduzieren“. */
-  var leuchten = (function () {
-    var el = document.getElementById('leuchten');
-    var api = { kurz: function () {}, an: false };
-    if (!el || (reduce && reduce.matches)) return api;
-    var mobil = window.matchMedia && window.matchMedia('(max-width: 720px), (pointer: coarse)').matches;
-    api.an = mobil;
-    var aus = 0;
-    function zeigen(ms) {
-      clearTimeout(aus);
-      el.classList.add('is-an');
-      if (ms) aus = setTimeout(function () { el.classList.remove('is-an'); }, ms);
-    }
-    api.kurz = function (zwang) { if (api.an || zwang) zeigen(1700); };
-    /* Langer Druck: nach 450 ms ohne Bewegung leuchtet der Rand, bis man loslässt */
-    var halt = 0, sx = 0, sy = 0, haelt = false;
-    window.addEventListener('touchstart', function (e) {
-      if (!api.an || e.touches.length !== 1) return;
-      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
-      halt = setTimeout(function () { haelt = true; zeigen(0); }, 450);
-    }, { passive: true });
-    window.addEventListener('touchmove', function (e) {
-      var t = e.touches[0];
-      if (t && Math.hypot(t.clientX - sx, t.clientY - sy) > 10) clearTimeout(halt);
-    }, { passive: true });
-    var los = function () { clearTimeout(halt); if (haelt) { haelt = false; zeigen(500); } };
-    window.addEventListener('touchend', los, { passive: true });
-    window.addEventListener('touchcancel', los, { passive: true });
-    return api;
-  })();
 
   /* ------------------------------------------------------------------ 3 Kontakt */
   var copy = document.getElementById('mail-copy');

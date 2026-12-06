@@ -15,7 +15,6 @@
   --hover:rgba(11,31,58,.035);
   --accent:#0a5a9c;      /* Ozeanblau: Akzent, auch als Textfarbe lesbar */
   --accent-ink:#0a5a9c;
-  --accent-hell:#5aa2dc; /* hellere Stufe nur fürs Rand-Leuchten */
   --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --gutter:clamp(16px,4vw,40px);
@@ -124,20 +123,6 @@ button{font:inherit;color:inherit}
 .ring{position:fixed;left:0;top:0;z-index:29;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid var(--accent);opacity:0}
 .ring.is-an{animation:ring .7s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes ring{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(9)}}
-
-/* Rand-Leuchten (mobil): der ganze Bildschirmrand glimmt in Blau, angelehnt an das
-   Leuchten beim langen Druck auf die Seitentaste. Zwei Ringe: scharf innen, weich als Schein. */
-@property --dreh{syntax:"<angle>";inherits:true;initial-value:0deg}
-.leuchten{position:fixed;inset:0;z-index:45;pointer-events:none;opacity:0;transition:opacity .7s ease;
-  --rund:clamp(28px,11vw,48px);--dreh:0deg}
-.leuchten.is-an{opacity:1;animation:dreh 3.2s linear infinite}
-.leuchten i{position:absolute;inset:0;border-radius:var(--rund);padding:2px;
-  background:conic-gradient(from var(--dreh),var(--accent),var(--accent-hell),var(--accent),var(--accent-hell),var(--accent));
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
-  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.leuchten i + i{padding:9px;filter:blur(12px);opacity:.45}
-@keyframes dreh{to{--dreh:360deg}}
-
 
 @media (max-width:720px){
   .name{font-size:23vw}
